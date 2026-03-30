@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolution Golf - Template Converter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: #f4f4f4;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header img {
+      height: 60px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      color: #006747;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 16px;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 32px;
+    }
+
+    .form-section {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .form-section:last-of-type {
+      border-bottom: 1px solid #eee;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #006747;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span {
+      background: #006747;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    label .optional {
+      font-weight: 400;
+      color: #888;
+      font-size: 12px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #666;
+      margin-top: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #006747;
+      box-shadow: 0 0 0 3px rgba(0,103,71,0.1);
+    }
+
+    .html-input {
+      min-height: 300px;
+      resize: vertical;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: #888;
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #006747 0%, #004d35 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,103,71,0.3);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alert {
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .alert-success {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #2e7d32;
+    }
+
+    .alert-error {
+      background: #ffebee;
+      border: 1px solid #ef9a9a;
+      color: #c62828;
+    }
+
+    .info-box {
+      background: #f0f7ff;
+      border: 1px solid #b3d4ff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #1a4a7a;
+      line-height: 1.6;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .info-box ol {
+      padding-left: 20px;
+    }
+
+    .info-box ol li {
+      margin-bottom: 4px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: #e8f5e9;
+      color: #006747;
+      border: 1px solid #a5d6a7;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      display: none;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #e0e0e0;
+      border-top-color: #006747;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-box {
+      background: #f8fdf8;
+      border: 2px solid #006747;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 24px;
+      display: none;
+    }
+
+    .result-box h3 {
+      color: #006747;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .result-box .detail {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .result-box .detail strong {
+      min-width: 120px;
+      color: #666;
+    }
+
+    .result-box a {
+      color: #006747;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="https://d3k81ch9hvuctc.cloudfront.net/company/SiyYRR/images/643f636a-a681-48c1-aa02-def4569596b9.png" alt="Evolution Golf">
+      <h1>Template Converter</h1>
+      <p>Convert any HTML email into an Evolution Golf template</p>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <div class="form-card">
+
+      <div class="info-box">
+        <strong>How it works</strong>
+        <ol>
+          <li>Find an email you like on <a href="https://reallygoodemails.com" target="_blank">Really Good Emails</a></li>
+          <li>View the source HTML and copy it all</li>
+          <li>Paste it below, give it a name, and submit</li>
+          <li>Claude will rebrand it and add placeholders automatically</li>
+          <li>The template is saved to Google Drive and added to the Email Factory</li>
+        </ol>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">
+          <span>1</span> Template Details
+        </div>
+
+        <div class="form-group">
+          <label for="template_name">Template Name</label>
+          <input type="text" id="template_name" placeholder="e.g. Product Launch - Dark Hero" required>
+          <div class="hint">This will appear in the Email Factory template selector</div>
+        </div>
+
+        <div class="form-group">
+          <label for="template_type">Template Type</label>
+          <select id="template_type">
+            <option value="general">General Purpose</option>
+            <option value="new_arrival">New Arrival / Brand Launch</option>
+            <option value="sale">Sale / Promotion</option>
+            <option value="seasonal">Seasonal</option>
+            <option value="best_sellers">Best Sellers / FOMO</option>
+            <option value="brand_spotlight">Brand Spotlight</option>
+            <option value="event">Golf Event Tie-in</option>
+          </select>
+          <div class="hint">Helps Claude understand which placeholders to use</div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">
+          <span>2</span> Source HTML
+        </div>
+
+        <div class="form-group">
+          <label for="source_html">Paste Email HTML</label>
+          <textarea class="html-input" id="source_html" placeholder="Paste the full HTML source of the email here..." required></textarea>
+          <div class="char-count" id="char_count">0 characters</div>
+          <div class="hint">Copy the full HTML source from Really Good Emails or any other source</div>
+        </div>
+
+        <div class="form-group">
+          <label>Placeholders that will be injected <span class="optional">(automatically added by Claude)</span></label>
+          <div class="tag-list">
+            <span class="tag">{{logo_url}}</span>
+            <span class="tag">{{email_subject}}</span>
+            <span class="tag">{{preheader}}</span>
+            <span class="tag">{{eyebrow_text}}</span>
+            <span class="tag">{{hero_headline}}</span>
+            <span class="tag">{{hero_subheadline}}</span>
+            <span class="tag">{{hero_image}}</span>
+            <span class="tag">{{hero_cta_text}}</span>
+            <span class="tag">{{hero_cta_url}}</span>
+            <span class="tag">{{editorial_content}}</span>
+            <span class="tag">{{product_block}}</span>
+            <span class="tag">{{products_heading}}</span>
+            <span class="tag">{{urgency_message}}</span>
+            <span class="tag">{{business_address}}</span>
+            <span class="tag">{{unsubscribe_url}}</span>
+            <span class="tag">{{view_in_browser_url}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">
+          <span>3</span> Product Card
+        </div>
+
+        <div class="info-box" style="margin-bottom: 0;">
+          Claude will detect the repeating product card pattern in the source HTML, extract one card, rebrand it, and replace all product cards with a single <code>{{product_block}}</code> placeholder. The extracted card snippet will be saved separately so the Email Factory can loop through products dynamically.
+        </div>
+      </div>
+
+      <div class="loading-state" id="loading">
+        <span class="spinner"></span>
+        Converting template — this usually takes 20–30 seconds...
+      </div>
+
+      <button class="submit-btn" id="submit_btn" onclick="submitForm()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg>
+        Convert Template
+      </button>
+
+    </div><!-- end form-card -->
+
+    <div class="result-box" id="result_box">
+      <h3>✅ Template Converted Successfully</h3>
+      <div class="detail"><strong>Template Name:</strong> <span id="result_name"></span></div>
+      <div class="detail"><strong>Drive File:</strong> <a id="result_drive_link" href="#" target="_blank">View in Google Drive</a></div>
+      <div class="detail"><strong>Added to Sheet:</strong> <span id="result_sheet"></span></div>
+      <div class="detail" id="result_product_card_row" style="display:none"><strong>Product Card:</strong> <span id="result_product_card"></span></div>
+    </div>
+
+  </div><!-- end container -->
+
+  <script>
+    // ============================================
+    // CONFIG - Update this URL after creating the n8n workflow
+    const CONFIG = {
+      N8N_CONVERTER_URL: 'https://evogolf.app.n8n.cloud/webhook/7fda7b15-97c4-40a9-999d-e3326cb1ce24'
+    };
+    // ============================================
+
+    // Character count
+    document.getElementById('source_html').addEventListener('input', function() {
+      const count = this.value.length;
+      document.getElementById('char_count').textContent = count.toLocaleString() + ' characters';
+    });
+
+    async function submitForm() {
+      const templateName = document.getElementById('template_name').value.trim();
+      const templateType = document.getElementById('template_type').value;
+      const sourceHtml = document.getElementById('source_html').value.trim();
+      const alertEl = document.getElementById('alert');
+      const btn = document.getElementById('submit_btn');
+      const loading = document.getElementById('loading');
+      const resultBox = document.getElementById('result_box');
+
+      // Validation
+      if (!templateName) {
+        showAlert('error', 'Please enter a template name.');
+        return;
+      }
+      if (!sourceHtml) {
+        showAlert('error', 'Please paste the source HTML.');
+        return;
+      }
+      if (!sourceHtml.includes('<')) {
+        showAlert('error', 'That doesn\'t look like HTML. Please paste the full email source code.');
+        return;
+      }
+
+      // UI state
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Converting...';
+      loading.style.display = 'block';
+      resultBox.style.display = 'none';
+      alertEl.style.display = 'none';
+
+      const payload = {
+        template_name: templateName,
+        template_type: templateType,
+        source_html: sourceHtml
+      };
+
+      try {
+        const res = await fetch(CONFIG.N8N_CONVERTER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(`Server returned ${res.status}. Check the n8n workflow is active.`);
+        }
+
+        const result = await res.json();
+
+        if (result.success) {
+          // Show result box
+          document.getElementById('result_name').textContent = result.template_name || templateName;
+          document.getElementById('result_drive_link').href = result.drive_url || '#';
+          document.getElementById('result_drive_link').textContent = result.drive_file_name || 'View in Google Drive';
+          document.getElementById('result_sheet').textContent = result.sheet_row_added ? '✅ Yes — available in Email Factory now' : '⚠️ Check manually';
+
+          if (result.product_card_saved) {
+            document.getElementById('result_product_card_row').style.display = 'flex';
+            document.getElementById('result_product_card').textContent = '✅ Product card snippet extracted and saved';
+          }
+
+          resultBox.style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          throw new Error(result.message || 'Conversion failed. Please try again.');
+        }
+      } catch (error) {
+        showAlert('error', error.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg> Convert Template`;
+        loading.style.display = 'none';
+      }
+    }
+
+    function showAlert(type, message) {
+      const alert = document.getElementById('alert');
+      alert.className = `alert alert-${type}`;
+      alert.innerHTML = `<strong>${type === 'error' ? 'Error' : 'Success'}:</strong> ${message}`;
+      alert.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
